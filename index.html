@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pico W Robot Remote</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <div class="logo">
+                <span class="status-dot" id="status-dot"></span>
+                <h1>Robot Controller</h1>
+            </div>
+        </div>
+        <div class="top-bar-center">
+            <button type="button" id="connect">Connect to Robot</button>
+        </div>
+        <div class="top-bar-right">
+            <div class="tab-bar header-tab-bar">
+                <button type="button" onclick="showPage('control')" id="tab-control" class="tab-btn active">
+                    Robot Control
+                </button>
+                <button type="button" onclick="showPage('planner')" id="tab-planner" class="tab-btn">
+                    Mission Planner
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="control-page" class="page">
+        <main class="dashboard-container">
+            <section class="left-panel">
+                <div class="card control-card">
+                    <h3>Movement Control</h3>
+                    <div class="grid">
+                        <div></div>
+                        <button class="nav-btn" onmousedown="send('F')" onmouseup="send('S')" ontouchstart="send('F')" ontouchend="send('S')">&#9650;</button>
+                        <div></div>
+
+                        <button class="nav-btn" onmousedown="send('L')" onmouseup="send('S')" ontouchstart="send('L')" ontouchend="send('S')">&#9664;</button>
+                        <button class="stop-btn" onclick="send('S')">STOP</button>
+                        <button class="nav-btn" onmousedown="send('R')" onmouseup="send('S')" ontouchstart="send('R')" ontouchend="send('S')">&#9654;</button>
+
+                        <div></div>
+                        <button class="nav-btn" onmousedown="send('B')" onmouseup="send('S')" ontouchstart="send('B')" ontouchend="send('S')">&#9660;</button>
+                        <div></div>
+                    </div>
+                </div>
+
+                <div class="card safety-card">
+                    <h3>Safety Monitor</h3>
+                    <div class="led-container">
+                        <div class="led-item">
+                            <div id="led-green" class="led green blinking"></div>
+                            <p>SYSTEM SAFE</p>
+                        </div>
+                        <div class="led-item">
+                            <div id="led-red" class="led red"></div>
+                            <p>DANGER ALERT</p>
+                        </div>
+                    </div>
+                    <div id="alert-msg" class="alert-box">Status: Normal</div>
+                </div>
+            </section>
+
+            <section class="right-panel">
+                <div class="card sensor-card">
+                    <h3>Live Environment Data</h3>
+                    <div class="chart-container">
+                        <canvas id="envChart"></canvas>
+                    </div>
+                    <div class="val-row">
+                        <p>Temp: <span id="temp">--</span> &deg;C</p>
+                        <p>Hum: <span id="hum">--</span> %</p>
+                    </div>
+                </div>
+
+                <div class="card sensor-card">
+                    <h3>Air Quality Index</h3>
+                    <div class="chart-container">
+                        <canvas id="airChart"></canvas>
+                    </div>
+                    <p>MQ Value: <span id="air">--</span></p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="planner-page" class="page planner-page hidden">
+        <h2 class="planner-title">Mission Planner</h2>
+
+        <div class="planner-layout">
+            <div class="planner-sidebar">
+                <button type="button" onclick="sendPath()" class="planner-btn planner-btn-success">
+                    Send Path
+                </button>
+                <button type="button" onclick="runRobot()" class="planner-btn planner-btn-run">
+                    Run
+                </button>
+                <button type="button" onclick="resetPlanner()" class="planner-btn planner-btn-reset">
+                    Reset
+                </button>
+
+                <p id="planner-status" class="planner-status">Status: Not Connected</p>
+            </div>
+
+            <div class="planner-canvas-wrap">
+                <div id="planner-container" class="planner-container">
+                    <canvas id="planner-canvas"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

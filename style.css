@@ -1,0 +1,421 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: sans-serif;
+    background: #ffffff;
+    color: #333;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.hidden {
+    display: none;
+}
+
+.page {
+    width: 100%;
+    height: calc(100vh - 86px);
+}
+
+.tab-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.header-tab-bar {
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background: #e2e8f0;
+    color: #111827;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.tab-btn.active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 40px;
+    min-height: 70px;
+    background: #f8f9fa;
+    border-bottom: 2px solid #eeeeee;
+    position: relative;
+}
+
+.top-bar-left {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.top-bar-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.top-bar-right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    background: #ff4b4b;
+    border-radius: 50%;
+}
+
+.status-dot.active {
+    background: #00ff00;
+    box-shadow: 0 0 8px #00ff00;
+}
+
+#connect {
+    width: 260px;
+    height: 50px;
+    background: #2196f3;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.dashboard-container {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+}
+
+.left-panel {
+    flex: 0 0 55%;
+    display: grid;
+    grid-template-rows: 1.25fr 0.75fr;
+    gap: 20px;
+    min-height: 0;
+}
+
+.right-panel {
+    flex: 1;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 20px;
+    min-height: 0;
+}
+
+.card {
+    background: #fcfcfc;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: #555555;
+    font-size: 1.1rem;
+}
+
+.control-card,
+.safety-card,
+.sensor-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.control-card,
+.sensor-card {
+    flex: 1;
+    min-height: 0;
+}
+
+.control-card {
+    flex: none;
+    justify-content: center;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.safety-card {
+    min-height: 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 70px);
+    gap: 8px;
+    justify-content: center;
+    align-content: center;
+    margin: 0 auto;
+}
+
+.nav-btn,
+.stop-btn,
+.planner-btn {
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.nav-btn {
+    width: 70px;
+    height: 70px;
+    font-size: 20px;
+    background: #444444;
+    color: #ffffff;
+}
+
+.nav-btn:active {
+    background: #00ff00;
+    color: #000000;
+}
+
+.stop-btn {
+    width: 70px;
+    height: 70px;
+    background: #ff0000;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.led-container {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin: 15px 0;
+}
+
+.led-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 11px;
+    font-weight: bold;
+    color: #777777;
+}
+
+.led {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #cccccc;
+    margin-bottom: 5px;
+}
+
+.green.blinking {
+    background: #00ff00;
+    box-shadow: 0 0 10px #00ff00;
+    animation: blink 1s infinite;
+}
+
+.red.blinking {
+    background: #ff0000;
+    box-shadow: 0 0 10px #ff0000;
+    animation: blink 0.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+.alert-box {
+    padding: 10px;
+    border-radius: 5px;
+    background: #eeeeee;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.alert-danger {
+    background: #ffebee;
+    color: #d32f2f;
+    border: 1px solid #ffcdd2;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 120px;
+}
+
+.val-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 10px;
+}
+
+.sensor-card {
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.planner-page {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.planner-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.planner-layout {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+    flex: 1;
+    min-height: 0;
+}
+
+.planner-sidebar {
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.planner-btn {
+    padding: 12px;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.planner-btn-primary {
+    background: #2563eb;
+}
+
+.planner-btn-success {
+    background: #16a34a;
+}
+
+.planner-btn-run {
+    background: #9333ea;
+}
+
+.planner-btn-reset {
+    background: #fecaca;
+    color: #111827;
+}
+
+.planner-status {
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.planner-canvas-wrap {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+}
+
+.planner-container {
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    background-image:
+        linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+        linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+    background-size: 40px 40px;
+    overflow: hidden;
+}
+
+#planner-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .top-bar,
+    .dashboard-container,
+    .planner-layout,
+    .val-row {
+        flex-direction: column;
+    }
+
+    .top-bar {
+        padding: 20px;
+        gap: 14px;
+        align-items: flex-start;
+        position: static;
+    }
+
+    .top-bar-left,
+    .top-bar-center,
+    .top-bar-right,
+    .header-tab-bar,
+    #connect,
+    .planner-sidebar {
+        width: 100%;
+    }
+
+    .top-bar-center {
+        position: static;
+        transform: none;
+    }
+
+    .left-panel,
+    .right-panel {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+    }
+
+    .page {
+        height: auto;
+        min-height: calc(100vh - 86px);
+    }
+
+    body {
+        height: auto;
+        overflow: auto;
+    }
+}
